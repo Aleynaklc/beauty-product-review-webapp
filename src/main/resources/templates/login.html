@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{login.title}">Login - Alfa Beauty</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #9b28b0, #2c003e);
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .login-container {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background-color: #e91e63;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #d81b60;
+        }
+        .error-message {
+            color: #ff6b81;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .lang-switcher {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .lang-switcher a {
+            margin: 0 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+        .lang-switcher a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 th:text="#{login.title}">💄Welcome to AlFa Beauty💄</h1>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <a href="?lang=en">English</a> |
+        <a href="?lang=tr">Türkçe</a> |
+        <a href="?lang=es">Español</a>
+    </div>
+
+    <div class="login-container">
+        <form th:action="@{/login}" method="post" th:object="${userInfo}">
+            <input type="email" id="email" th:field="*{email}" th:placeholder="#{label.email}" required />
+            <input type="password" id="password" th:field="*{password}" th:placeholder="#{label.password}" required />
+            <button type="submit" th:text="#{button.login}">Log in</button>
+        </form>
+
+        <div th:if="${error}" class="error-message" th:text="${error}"></div>
+    </div>
+</body>
+</html>

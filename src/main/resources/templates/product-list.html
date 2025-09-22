@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List</title>
+  <style>
+    body {
+      background-color: rgb(237, 211, 230);
+      font-family: 'Trebuchet MS', Arial, sans-serif;
+      font-size: 16px;
+      margin: 20px;
+    }
+
+    h2 {
+      color: rgb(148, 22, 81);
+    }
+
+    a {
+      color: rgb(82, 27, 146);
+    }
+
+    .grid-table {
+      display: grid;
+      grid-template-columns: 40px 60px 180px 180px 320px;
+      border: 1px solid #000;
+      width: fit-content;
+      background-color: #f9f9f9;
+    }
+
+    .grid-header {
+      font-weight: bold;
+      background-color: rgb(151, 101, 126);
+      color: white;
+      padding: 8px;
+      border: 1px solid rgb(204, 182, 202);
+    }
+
+    .grid-row {
+      display: contents;
+    }
+
+    .grid-cell {
+      padding: 8px;
+      border: 1px solid rgb(190, 186, 199);
+      word-break: break-word;
+    }
+
+    img {
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+  <h2>💗Product List💗</h2>
+  <p>Below is the list of makeup products in our database:</p>
+
+  <div th:unless="${#lists.isEmpty(products)}" class="grid-table">
+    
+    <div class="grid-header"></div>
+    <div class="grid-header">ID</div>
+    <div class="grid-header">Name</div>
+    <div class="grid-header">Category</div>
+    <div class="grid-header">Description</div>
+
+    
+    <div th:each="p : ${products}" class="grid-row">
+      <div class="grid-cell">
+        <a th:href="@{'/product/delete/' + ${p.id}}">
+          <img src="/image/delete.png" width="20" alt="Delete">
+        </a>
+      </div>
+      <div class="grid-cell" th:text="${p.id}"></div>
+      <div class="grid-cell" th:text="${p.name}"></div>
+      <div class="grid-cell" th:text="${p.category}"></div>
+      <div class="grid-cell" th:text="${p.description}"></div>
+    </div>
+  </div>
+
+  <div th:if="${#lists.isEmpty(products)}">
+    <p><em>No products found.</em></p>
+  </div>
+
+  <p>You can add a new product <a href="/reviews">here</a>.</p>
+</body>
+</html>

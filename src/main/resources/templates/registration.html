@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{registration.title}">Registration - Alfa Beauty</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgb(215, 166, 180), #fad0c4);
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #4b2c2c;
+        }
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .registration-container {
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: none;
+            border-radius: 8px;
+            background-color: rgb(251, 229, 233);
+            color: #4b2c2c;
+            font-size: 1rem;
+        }
+        input::placeholder {
+            color: #b8737d;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: rgb(148, 22, 81);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #f94d6a;
+        }
+        .error {
+            color: red;
+            font-size: 0.8rem;
+            margin-top: 2px;
+            margin-bottom: 5px;
+        }
+        .lang-switcher {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .lang-switcher a {
+            margin: 0 5px;
+            text-decoration: none;
+            color: #4b2c2c;
+            font-weight: bold;
+        }
+        .lang-switcher a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1 th:text="#{registration.title}">Register to Alfa Beauty</h1>
+
+    
+    <div class="lang-switcher">
+        <a href="?lang=en">English</a> | 
+        <a href="?lang=tr">Türkçe</a>  |
+		<a href="?lang=es">Español</a>
+    </div>
+
+    <div class="registration-container">
+        <form th:action="@{/registration}" method="post" th:object="${newMember}">
+            <input type="text" id="name" th:field="*{name}" th:placeholder="#{label.name}" required />
+            <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+            <input type="text" id="surname" th:field="*{surname}" th:placeholder="#{label.surname}" required />
+            <div class="error" th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}"></div>
+
+            <input type="date" id="dateofBirth" th:field="*{dateofBirth}" placeholder="Date of Birth" required />
+            <div class="error" th:if="${#fields.hasErrors('dateofBirth')}" th:errors="*{dateofBirth}"></div>
+
+            <input type="email" id="email" th:field="*{email}" th:placeholder="#{label.email}" required />
+            <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+            <input type="password" id="password" th:field="*{password}" th:placeholder="#{label.password}" required />
+            <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+            <button type="submit" th:text="#{button.register}">Register</button>
+        </form>
+    </div>
+</body>
+</html>

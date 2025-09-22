@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Reviews</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #f8f0f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #cc6699;
+    }
+
+    .category-section {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(204, 102, 153, 0.2);
+      margin: 20px 0;
+    }
+
+    .product-name {
+      font-size: 1.2em;
+      font-weight: bold;
+      color: #990066;
+      margin-bottom: 10px;
+    }
+
+    textarea, select, input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #cc6699;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #b34d80;
+    }
+
+    .add-product-form {
+      background-color: #f0f0f5;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 600px;
+      margin: 50px auto;
+    }
+
+    label {
+      font-weight: bold;
+      color: #555;
+    }
+
+    @media (max-width: 600px) {
+      .product-card, .add-product-form {
+        padding: 15px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+	<h1>Review & Add Products</h1>
+
+	<div class="category-section">
+	  <div class="product-card">
+	    <form th:action="@{/product/addreview}" method="post" th:object="${review}">
+	      <label for="product">Choose a Product:</label>
+	      <select id="product" name="productId" required>
+	        <option value="" disabled selected>Products...</option>
+	        <option th:each="product : ${products}"
+	                th:value="${product.id}"
+	                th:text="${product.name}"></option>
+	      </select>
+
+	      <label>Rating:</label>
+	      <select name="rating" required>
+	        <option value="">Choose...</option>
+	        <option value="1">1 - Poor</option>
+	        <option value="2">2 - Fair</option>
+	        <option value="3">3 - Good</option>
+	        <option value="4">4 - Very Good</option>
+	        <option value="5">5 - Excellent</option>
+	      </select>
+
+	      <label>Comment:</label>
+	      <textarea name="comment" rows="3" placeholder="Write your thoughts..." required></textarea>
+
+	      
+	      <button type="submit">Add review</button>
+	    </form>
+		
+		<p>
+			
+		</p>
+
+	    
+	    <a th:href="@{/product/formreview}">
+	      <button type="button">Submit Review</button>
+	    </a>
+
+	  </div>
+	</div>
+
+   
+
+  
+  <div class="add-product-form">
+    <h2>Add a New Product</h2>
+    <form action="/product/add" method="post" th:object="${newProduct}">
+		<label for="name">Product Name:</label>
+		<input type="text" th:field="*{name}" required />
+
+		<label for="category">Category:</label>
+		<select th:field="*{category}" required>
+		  <option value="">Choose Category</option>
+		  <option value="face">Face Makeup</option>
+		  <option value="eye">Eye Makeup</option>
+		  <option value="lip">Lip Products</option>
+		</select>
+
+		<label for="description">Description:</label>
+		<textarea th:field="*{description}" rows="3"></textarea>
+      <button type="submit">Add Product</button>
+	  <a href="/product/form">
+	    <button type="button">view Added Product</button>
+	  </a>
+    </form>
+  </div>
+
+</body>
+</html>
