@@ -65,17 +65,8 @@ public class UserController {
             return "registration";
         }
         userService.registerUser(userInfo);
-        return "redirect:/login"; //eger direk login yazarsan hata veriyor 
+        return "redirect:/login"; 
     }
-    /*
-     * Önce registration açılıyor getme pingle model ile user info objesine oluşturup 
-     * HtmL‘de kullanılmak üzere gönderdik buradan girilen veriler post mapping ile user 
-     * info ya kaydedildi sonralogin gitme ping’e yönlendirme yaptı şimdi gitme Ping’de model 
-     * ile userınfo nesnesi gönderiliyor böylece sayfada girilen bilgiler sonrasında post Meeping 
-     *  modelattribute yardımıyla user infoya alınıyor burada da userservice yardımıyla sayfada girilen bilgilerle 
-     *  şimdi girdiğimiz bilgilerin uyuşup uyuşmadığını kontrol ediyor doğruysa ana sayfaya gönderiyor değilse tekrar 
-     *  aynı sayfayı aç hata yazısıyla
-     */
    
     @GetMapping("/home")
     public String showHomePage(Model model) {
@@ -154,7 +145,7 @@ public String deleteProduct(@PathVariable("id") Long id, RedirectAttributes redi
     } catch (Exception e) {
         redirectAttributes.addFlashAttribute("errorMessage", "Product could not be deleted.");
     }
-    return "redirect:/product/list"; // direk product-list yazarsan hata verir //ya da ürün listesine yönlendirdiğin sayfa
+    return "redirect:/product/list"; 
 }
 
 @PostMapping("/product/addreview")
@@ -170,16 +161,7 @@ public String addReview1(@RequestParam("productId") Long productId,
     return "redirect:/reviews";
 }
 
-/*
- * @PostMapping("/product/addreview1")
-    public String addReview1(@ModelAttribute("review") Review review ,Model model,RedirectAttributes attributes) {
-    	model.addAttribute("review",new Review());
-    	List<Product> products = productService.getAllProducts();
-        model.addAttribute("products", products);
-       reviewService.saveReview(review);
-        return "redirect:/reviews"; 
-    }
- */
+
 
 
 }
